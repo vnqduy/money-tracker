@@ -1,56 +1,36 @@
-# Hướng dẫn cài đặt Money Tracker (Tiếng Việt)
+# Hướng dẫn Money Tracker v2.1 (JPY-Only)
 
-Ứng dụng quản lý chi tiêu gọn nhẹ, không quảng cáo, không tốn tiền server hay API. Kiến trúc giống hệt `daily-paper-swipe`: **GitHub Pages (PWA)** + **Google Apps Script** + **Google Sheets**.
-
----
-
-## Bước 1: Tạo Google Sheet & Backend Apps Script
-
-1. Tạo một **Google Sheet** mới (ví dụ đặt tên `Money Tracker DB`).
-2. Vào **Extensions (Tiện ích mở rộng) → Apps Script**.
-3. Xóa code mẫu trong `Code.gs`, dán toàn bộ nội dung file [`apps-script/Code.gs`](apps-script/Code.gs) vào và bấm **Save (`Cmd+S` / `Ctrl+S`)**.
-4. Ở thanh công cụ phía trên, chọn hàm **`setupSheets`** rồi bấm **Run (Chạy)**.
-   - Lần đầu Google sẽ hỏi cấp quyền → chọn tài khoản của bạn → **Advanced → Go to ... (unsafe) → Allow**.
-   - Hàm sẽ tự tạo 6 tab: `Transactions`, `Accounts`, `Categories`, `Budgets`, `Templates`, `Settings` kèm dữ liệu khởi tạo sạch (bạn hoàn toàn có thể sửa/thêm/xóa ngay trong app sau này).
-5. Vào **Project Settings (biểu tượng ⚙) → Script Properties → Add script property**:
-   - `APP_PIN` *(bắt buộc)*: mã PIN cá nhân (vd: 6 chữ số) để bảo vệ endpoint.
-   - `TIMEZONE` *(tùy chọn, mặc định `Asia/Tokyo`)*: đổi thành `Asia/Ho_Chi_Minh` nếu cần.
-   - `SPREADSHEET_ID` *(chỉ cần nếu bạn tạo Apps Script độc lập, không mở từ Sheet)*.
-6. Bấm **Deploy → New deployment**:
-   - Chọn loại: **Web app**
-   - **Execute as:** `Me`
-   - **Who has access:** `Anyone`
-   - Bấm **Deploy**, sau đó copy **Web app URL** (kết thúc bằng `/exec`).
+Ứng dụng quản lý chi tiêu cá nhân gọn nhẹ, không quảng cáo, chỉ dùng **JPY**, chạy bằng **GitHub Pages (PWA)** + **Google Apps Script** + **Google Sheets**.
 
 ---
 
-## Bước 2: Đưa PWA lên GitHub Pages
+## 1. Cài đặt / Cập nhật Backend Apps Script
 
-1. Tạo 1 repo mới trên GitHub (ví dụ `money-tracker`), push toàn bộ thư mục này lên nhánh `main`.
-2. Vào **Settings → Pages → Build and deployment → Source**: chọn **GitHub Actions**.
-3. GitHub sẽ tự chạy workflow `.github/workflows/pages.yml` và publish thư mục `pwa/` lên:
-   `https://<username>.github.io/money-tracker/`
-
-> **Mẹo dùng ngay không cần GitHub:** bạn có thể mở trực tiếp `pwa/index.html` trên trình duyệt laptop ở chế độ **Local-only** trước, mọi dữ liệu vẫn lưu trong trình duyệt và xuất CSV/JSON bình thường.
+1. Tạo hoặc mở Google Sheet cơ sở dữ liệu → **Extensions → Apps Script**.
+2. Dán toàn bộ nội dung [`apps-script/Code.gs`](apps-script/Code.gs) vào `Code.gs` và **Save (`Cmd+S`)**.
+3. Lần đầu cài mới: chọn hàm `setupSheets` → bấm **Run** để tạo 7 tab (`Transactions`, `Accounts`, `Categories`, `Budgets`, `Templates`, `Recurring`, `Settings`), sau đó cấu hình `APP_PIN` trong **Project Settings → Script Properties**.
+4. **Deploy → Manage deployments → ✎ → Version: `New version` → Deploy** (giữ nguyên URL `/exec` cũ).
 
 ---
 
-## Bước 3: Kết nối điện thoại & cài như App
+## 2. Kết nối PWA trên điện thoại
 
-1. Mở link GitHub Pages trên điện thoại (Safari/Chrome).
-2. Bấm biểu tượng **⚙ (Settings)** ở góc trên phải:
-   - Dán **Web App URL (`/exec`)**
-   - Nhập **`APP_PIN`**
-   - Bấm **Save & Test / Lưu & Kiểm tra**.
-3. Bấm menu trình duyệt → **Add to Home Screen (Thêm vào màn hình chính)** để mở như app native toàn màn hình.
+1. Mở trang GitHub Pages của bạn (sau khi push thư mục `pwa/`).
+2. Vào **⚙ Cài đặt** → dán **Web App URL (`/exec`)** và **`APP_PIN`** → bấm **Lưu & Kiểm tra** (hoặc **Sync Now**).
+3. Menu trình duyệt → **Add to Home Screen** để cài như app.
 
 ---
 
-## Cách cập nhật `Code.gs` sau này
+## 3. Quy tắc ghi chép nhanh (< 20 giây/ngày)
 
-Khi sửa `Code.gs`, nhớ vào **Deploy → Manage deployments → biểu tượng bút chì → Version: New version → Deploy** để URL `/exec` cũ nhận code mới (không cần đổi URL trên điện thoại).
+- **1 hóa đơn = 1 dòng** (không tách `Tax`, không tách từng món nhỏ).
+- **Thanh Gõ nhanh (Quick Parse):** hỗ trợ viết tắt ví (`pp`, `ppc`, `cash`, `suica`, `myple`, `chk`, `sav`, `pay`), số tắt (`k`, `man`), tag (`#tag`), và preset (`uni`, `dorm`, `topup suica 1k`).
+- **Lệch ví → bấm `⚖ Chốt dư`** trong tab **Tài khoản** để ghi dòng `reconcile` (tách hoàn toàn khỏi thống kê Thu/Chi & Ngân sách).
+- **Định kỳ ngày 25:** bấm xác nhận dải **Cố định (`Recurring`)** ở đầu sổ chi, chốt số dư các ví chính, và theo dõi tiến độ tiết kiệm hàng tháng trên tab **Ngân sách**.
 
-## Sao lưu dữ liệu (Backup)
+---
 
-- Dữ liệu gốc luôn nằm gọn trong Google Sheet của bạn (có lịch sử phiên bản tự động của Google).
-- Trong tab **Budget**, bạn còn có nút **Export CSV** (có UTF-8 BOM nên mở Excel không lỗi font tiếng Việt/Nhật) và **Export JSON**.
+## 4. Sao lưu & Bảo mật
+
+- Thư mục `data/`, `*.mmbak`, `*.sqlite`, `*.db`, `*.csv`, và file backup `*.json` đã được chặn trong `.gitignore`.
+- Có thể xuất **CSV (Sạch / Đầy đủ)** và **JSON** ngay trong tab **Ngân sách**.

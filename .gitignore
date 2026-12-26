@@ -1,3 +1,13 @@
 .DS_Store
 Thumbs.db
 *.swp
+
+# Keep personal financial exports/backups out of Git & GitHub Pages
+data/
+*.mmbak
+*.sqlite
+*.db
+*.csv
+*.bak
+*.json
+!pwa/manifest.json
