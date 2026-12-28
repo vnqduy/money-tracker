@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-tracker-v2.1-jpy';
+const CACHE_NAME = 'money-tracker-v3.0-trmnl';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
