@@ -1,16 +1,16 @@
-# Money Tracker v2.1 (JPY-Only)
+# Money Tracker v4.0 (TRMNL Ledger · JPY-Only)
 
-A lean, ad-free, single-currency (**JPY**) local-first personal finance PWA backed by **Google Apps Script + Google Sheets** (`Money Tracker DB`).
+A lean, ad-free, single-currency (**JPY**) local-first personal finance PWA built to the **Monospace × TRMNL** visual standard (`VISUAL_IDENTITY.md` v3.0) and backed by **Google Apps Script + Google Sheets** (`Money Tracker DB`).
 
 ## Core Design
 
-- **JPY-Only (Zero FX Bloat):** One integer `amount` column, 9 real Japan wallets (`Cash`, `Yucho Checking`, `Yucho Savings`, `Yucho Payment`, `PayPay Credit`, `Suica`, `Myple`, `PayPay`, `Loan / Receivable`), no VND/USD/FX menus.
-- **4 Clean Transaction Types:** `expense` / `income` (Stats & Budgets), `transfer` (moves money cleanly between wallets), and **`reconcile`** (signed balance adjustment excluded from Income/Expense/Budgets).
-- **3-Bucket Living Separation:** `routine`, `fixed`, and `special` (`#em`, `#travel`, `#phd-2028`, `#needs-review`). Living Budget (`¥94,000`) tracks `routine + fixed` only.
-- **1-Line Quick Parse:** `hallows 1240 pp`, `canteen 480 myple`, `uni`, `dorm`, `topup suica 1k`, `atm 220`, `chatgpt 2860 ppc`.
-- **1-Tap Recurring Confirm:** Monthly fixed bills/stipend (`MEXT`, `Monthly Savings`, `Rent`, `Health Insurance`, `Mobile Data`, `ChatGPT Plus`, `Gemini`).
-- **PhD 2028 Sinking Fund Monitor:** Live `Yucho Savings` balance vs `¥135k` base / `¥264.5k` ceiling / `¥304.5k` combined targets and `¥50,000/mo` savings goal.
-- **Reliability & Offline:** Row-level upsert in `Code.gs`, race-safe sync queue (`table + pk + updated_at`), `replaceAll` on JSON import, Service Worker (`pwa/sw.js`), full Account/Category/Recurring/Template CRUD.
+- **Smart 3-Tab Interface (No Clone Bloat):**
+  - **`01 LEDGER`:** Cycle Pulse KPIs (`IN`, `LIVING`, `LEFT` + daily safe-to-spend), Living Budget pace bar, terminal quick-input bar (`> hallows 1240 pp`), collapsible due recurring strip, compact bucket/tag filters, and clean 2-column ledger feed.
+  - **`02 PULSE`:** Living Budget bullet gauges with today's pace tick, PhD 2028 & Savings milestone ruler, ranked monochrome category breakdown (click any row to filter Ledger), and clickable 6-cycle trend SVG.
+  - **`03 WALLETS`:** Assets / Liabilities / Net Worth summary, grouped Japan accounts, 1-tap transfer and balance reconcile (`[ADJ]`).
+- **Streamlined Entry & Settings:** Fast inline-math amount input (`480+310`, `1.5k`), 1-tap templates, collapsible advanced options, and accordion Settings (Google Sheets Sync, `PAPER` / `E-INK` / `INK` surface modes, Backup/Export CSV & JSON, full CRUD for Accounts, Categories, Recurring, and Templates).
+- **Keyboard Shortcuts (Desktop):** `/` search, `q` quick input, `n` new entry, `[` / `]` cycle navigation, `Esc` close modal.
+- **100% Backend Compatible:** Works seamlessly with existing `apps-script/Code.gs` v2.1 and `Money Tracker DB` sheets without schema changes.
 
 ## Structure
 
@@ -18,7 +18,7 @@ A lean, ad-free, single-currency (**JPY**) local-first personal finance PWA back
 money-tracker/
 ├── apps-script/Code.gs       # v2.1 JPY-only Apps Script backend
 ├── pwa/
-│   ├── index.html            # Zero-dependency JPY-only PWA
+│   ├── index.html            # v4.0 TRMNL Ledger PWA (zero dependencies)
 │   ├── sw.js                 # Offline app-shell Service Worker
 │   ├── manifest.json         # PWA manifest
 │   └── icon.svg              # App icon
