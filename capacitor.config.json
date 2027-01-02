@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.vnqduy.moneytracker",
+  "appName": "Money",
+  "webDir": "pwa",
+  "backgroundColor": "#F6F6F4",
+  "android": {
+    "backgroundColor": "#F6F6F4",
+    "allowMixedContent": false
+  }
+}

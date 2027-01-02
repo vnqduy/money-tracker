@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-tracker-v4.1-trmnl';
+const CACHE_NAME = 'money-tracker-v5.0-eink';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

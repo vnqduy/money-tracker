@@ -1,61 +1,32 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#F6F6F4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>Money Tracker · JPY</title>
   <style>
-    /* VISUAL_IDENTITY.md v3.0 — Monospace × TRMNL */
-    :root,
-    html[data-theme="light"] {
-      --bg: #FFFFFF;
+    /* Money Tracker — Pure Monochrome E-Ink (Single Mode) */
+    :root {
+      --bg: #F6F6F4;
       --surface: #FFFFFF;
-      --surface-alt: #F6F5F1;
-      --ink: #24231F;
-      --muted: #5F5D55;
-      --stone: #C6C3BA;
-      --accent: #005E3C;
-      --accent-soft: #E6F0EC;
-      --warn: #8B261D;
-      --warn-soft: #F5EBE9;
-      --hatch-color: rgba(36, 35, 31, 0.14);
-      --hatch-accent: rgba(0, 94, 60, 0.22);
+      --surface-alt: #EAEAE6;
+      --ink: #111111;
+      --muted: #555552;
+      --stone: #B8B8B3;
+      --accent: #111111;
+      --accent-soft: #E8E8E4;
+      --warn: #111111;
+      --warn-soft: #E0E0DC;
+      --hatch-color: rgba(17, 17, 17, 0.14);
+      --hatch-accent: rgba(17, 17, 17, 0.28);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --ff-mono: "IBM Plex Mono", "JetBrains Mono", "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans JP", monospace;
-    }
-    html[data-theme="eink"] {
-      --bg: #EFECE5;
-      --surface: #EFECE5;
-      --surface-alt: #E5E1D7;
-      --ink: #1C1B18;
-      --muted: #524F47;
-      --stone: #B8B2A3;
-      --accent: #005E3C;
-      --accent-soft: #DCE6E0;
-      --warn: #7A1F18;
-      --warn-soft: #E7DCD9;
-      --hatch-color: rgba(28, 27, 24, 0.16);
-      --hatch-accent: rgba(0, 94, 60, 0.24);
-    }
-    html[data-theme="dark"] {
-      --bg: #0D0D0C;
-      --surface: #0D0D0C;
-      --surface-alt: #161614;
-      --ink: #EAE8E1;
-      --muted: #98958B;
-      --stone: #3C3A34;
-      --accent: #52B788;
-      --accent-soft: #13251D;
-      --warn: #E07A6B;
-      --warn-soft: #261816;
-      --hatch-color: rgba(234, 232, 225, 0.16);
-      --hatch-accent: rgba(82, 183, 136, 0.26);
     }
 
     *, *::before, *::after {
@@ -286,17 +257,21 @@
       height: 100%;
       background: var(--ink);
     }
-    .bullet-fill.ok { background: var(--accent); }
+    .bullet-fill.ok { background: var(--ink); }
     .bullet-fill.warn {
       background: repeating-linear-gradient(
         -45deg,
-        var(--warn),
-        var(--warn) 3px,
+        var(--ink),
+        var(--ink) 3px,
         var(--surface-alt) 3px,
         var(--surface-alt) 6px
       );
     }
-    .bullet-fill.over { background: var(--warn); }
+    .bullet-fill.over {
+      background: var(--ink);
+      outline: 1.5px solid var(--ink);
+      outline-offset: 1px;
+    }
     .bullet-fill.hatch {
       background: repeating-linear-gradient(
         -45deg,
@@ -468,8 +443,8 @@
       font-weight: 700;
       text-transform: uppercase;
     }
-    .day-label .dow-sun { color: var(--warn); }
-    .day-label .dow-sat { color: var(--accent); }
+    .day-label .dow-sun { color: var(--ink); text-decoration: underline; }
+    .day-label .dow-sat { color: var(--muted); }
     .day-totals {
       display: flex;
       gap: 10px;
@@ -524,11 +499,12 @@
       letter-spacing: 0.02em;
     }
     .b-tag.fixed { border-color: var(--ink); background: var(--surface-alt); }
-    .b-tag.special { border-color: var(--warn); color: var(--warn); }
+    .b-tag.special { border: 1.5px solid var(--ink); color: var(--ink); }
     .b-tag.adj { border-style: dashed; color: var(--muted); }
     .b-tag.hash {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-style: dashed;
+      border-color: var(--ink);
+      color: var(--ink);
       text-transform: none;
       cursor: pointer;
     }
@@ -687,8 +663,16 @@
       height: 100%;
       background: var(--ink);
     }
-    .cat-bar-fill.inc { background: var(--accent); }
-    .cat-bar-fill.top { background: var(--warn); }
+    .cat-bar-fill.inc {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--ink),
+        var(--ink) 3px,
+        var(--surface) 3px,
+        var(--surface) 6px
+      );
+    }
+    .cat-bar-fill.top { background: var(--ink); }
     .cat-bar-val {
       text-align: right;
       font-size: 11px;
@@ -759,8 +743,8 @@
     .btn.primary { background: var(--ink); color: var(--bg); }
     .btn.primary:hover, .btn.primary:active { background: var(--accent); border-color: var(--accent); }
     .btn.accent { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    .btn.danger { color: var(--warn); border-color: var(--warn); background: var(--surface); }
-    .btn.danger:hover { background: var(--warn-soft); }
+    .btn.danger { color: var(--ink); border: 1px dashed var(--ink); background: var(--surface); }
+    .btn.danger:hover { background: var(--ink); color: var(--surface); border-style: solid; }
     .btn.sm { padding: 4px 8px; font-size: 10.5px; }
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -907,9 +891,9 @@
       cursor: pointer;
     }
     .type-tab:last-child { border-right: none; }
-    .type-tab.active.expense { background: var(--warn); color: var(--bg); }
-    .type-tab.active.income { background: var(--accent); color: var(--bg); }
-    .type-tab.active.transfer { background: var(--ink); color: var(--bg); }
+    .type-tab.active.expense,
+    .type-tab.active.income,
+    .type-tab.active.transfer { background: var(--ink); color: var(--surface); }
     .reconcile-banner {
       border: 1px dashed var(--ink);
       background: var(--surface-alt);
@@ -1133,8 +1117,8 @@
       background: var(--surface);
       text-transform: uppercase;
     }
-    .status-pill.ok { border-color: var(--accent); color: var(--accent); }
-    .status-pill.warn { border-color: var(--warn); color: var(--warn); }
+    .status-pill.ok { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+    .status-pill.warn { border: 1.5px dashed var(--ink); background: var(--surface-alt); color: var(--ink); }
 
     .reconcile-delta {
       border: 1.5px solid var(--ink);
@@ -1740,18 +1724,18 @@
           { id: 'acc_loan', group: 'loan', name: 'Loan / Receivable', initial_balance: 0, sort_order: 9, archived: false, updated_at: now }
         ],
         Categories: [
-          { id: 'cat_food', type: 'expense', name: 'Food', subcategories_csv: 'Groceries,Eating out,Cafe,Drinks', color: '#24231F', icon: 'utensils', sort_order: 1, archived: false, updated_at: now },
-          { id: 'cat_household', type: 'expense', name: 'Household', subcategories_csv: 'Rent,Electricity,Gas,Water,Internet & Data,Supplies,Appliances', color: '#24231F', icon: 'home', sort_order: 2, archived: false, updated_at: now },
-          { id: 'cat_transport', type: 'expense', name: 'Transport', subcategories_csv: 'Public Transport,Bus,Train,Taxi,Flight', color: '#24231F', icon: 'train', sort_order: 3, archived: false, updated_at: now },
-          { id: 'cat_education', type: 'expense', name: 'Study & AI Tools', subcategories_csv: 'AI Subs,Software,Books,Research,Tuition', color: '#24231F', icon: 'book', sort_order: 4, archived: false, updated_at: now },
-          { id: 'cat_personal', type: 'expense', name: 'Personal & Health', subcategories_csv: 'Health Insurance,Clinic,Pharmacy,Gym,Clothing,Haircut,Laundry', color: '#24231F', icon: 'heart', sort_order: 5, archived: false, updated_at: now },
-          { id: 'cat_hobbies', type: 'expense', name: 'Hobbies & Travel', subcategories_csv: 'Travel,Entertainment,Games', color: '#24231F', icon: 'sparkles', sort_order: 6, archived: false, updated_at: now },
-          { id: 'cat_social', type: 'expense', name: 'Social & Gift', subcategories_csv: 'Gift,Meals with friends,Events', color: '#24231F', icon: 'gift', sort_order: 7, archived: false, updated_at: now },
-          { id: 'cat_fees', type: 'expense', name: 'Bank & Admin Fees', subcategories_csv: 'ATM Fee,Transfer Fee,Paperwork', color: '#24231F', icon: 'receipt', sort_order: 8, archived: false, updated_at: now },
-          { id: 'cat_other_exp', type: 'expense', name: 'Other', subcategories_csv: 'Misc,Needs Review', color: '#5F5D55', icon: 'tag', sort_order: 9, archived: false, updated_at: now },
-          { id: 'cat_salary', type: 'income', name: 'Scholarship / Salary', subcategories_csv: 'MEXT Stipend,RA,Part-time,Bonus', color: '#005E3C', icon: 'wallet', sort_order: 1, archived: false, updated_at: now },
-          { id: 'cat_refund', type: 'income', name: 'Refund / Cashback', subcategories_csv: 'Reimbursement,Points,Tax Refund', color: '#005E3C', icon: 'refresh', sort_order: 2, archived: false, updated_at: now },
-          { id: 'cat_other_inc', type: 'income', name: 'Other Income', subcategories_csv: 'Gift,Misc', color: '#5F5D55', icon: 'plus', sort_order: 3, archived: false, updated_at: now }
+          { id: 'cat_food', type: 'expense', name: 'Food', subcategories_csv: 'Groceries,Eating out,Cafe,Drinks', color: '#111111', icon: 'utensils', sort_order: 1, archived: false, updated_at: now },
+          { id: 'cat_household', type: 'expense', name: 'Household', subcategories_csv: 'Rent,Electricity,Gas,Water,Internet & Data,Supplies,Appliances', color: '#111111', icon: 'home', sort_order: 2, archived: false, updated_at: now },
+          { id: 'cat_transport', type: 'expense', name: 'Transport', subcategories_csv: 'Public Transport,Bus,Train,Taxi,Flight', color: '#111111', icon: 'train', sort_order: 3, archived: false, updated_at: now },
+          { id: 'cat_education', type: 'expense', name: 'Study & AI Tools', subcategories_csv: 'AI Subs,Software,Books,Research,Tuition', color: '#111111', icon: 'book', sort_order: 4, archived: false, updated_at: now },
+          { id: 'cat_personal', type: 'expense', name: 'Personal & Health', subcategories_csv: 'Health Insurance,Clinic,Pharmacy,Gym,Clothing,Haircut,Laundry', color: '#111111', icon: 'heart', sort_order: 5, archived: false, updated_at: now },
+          { id: 'cat_hobbies', type: 'expense', name: 'Hobbies & Travel', subcategories_csv: 'Travel,Entertainment,Games', color: '#111111', icon: 'sparkles', sort_order: 6, archived: false, updated_at: now },
+          { id: 'cat_social', type: 'expense', name: 'Social & Gift', subcategories_csv: 'Gift,Meals with friends,Events', color: '#111111', icon: 'gift', sort_order: 7, archived: false, updated_at: now },
+          { id: 'cat_fees', type: 'expense', name: 'Bank & Admin Fees', subcategories_csv: 'ATM Fee,Transfer Fee,Paperwork', color: '#111111', icon: 'receipt', sort_order: 8, archived: false, updated_at: now },
+          { id: 'cat_other_exp', type: 'expense', name: 'Other', subcategories_csv: 'Misc,Needs Review', color: '#555552', icon: 'tag', sort_order: 9, archived: false, updated_at: now },
+          { id: 'cat_salary', type: 'income', name: 'Scholarship / Salary', subcategories_csv: 'MEXT Stipend,RA,Part-time,Bonus', color: '#111111', icon: 'wallet', sort_order: 1, archived: false, updated_at: now },
+          { id: 'cat_refund', type: 'income', name: 'Refund / Cashback', subcategories_csv: 'Reimbursement,Points,Tax Refund', color: '#111111', icon: 'refresh', sort_order: 2, archived: false, updated_at: now },
+          { id: 'cat_other_inc', type: 'income', name: 'Other Income', subcategories_csv: 'Gift,Misc', color: '#555552', icon: 'plus', sort_order: 3, archived: false, updated_at: now }
         ],
         Budgets: [],
         Templates: [
@@ -1772,7 +1756,7 @@
         ],
         Settings: [
           { key: 'cycle_start_day', value: '25', updated_at: now },
-          { key: 'theme', value: 'light', updated_at: now },
+          { key: 'theme', value: 'eink', updated_at: now },
           { key: 'lang', value: 'vi', updated_at: now },
           { key: 'savings_goal_monthly', value: '50000', updated_at: now },
           { key: 'savings_account_id', value: 'acc_yucho_sav', updated_at: now },
@@ -1820,12 +1804,8 @@
     };
 
     function applyThemeAndLang() {
-      const rawTheme = getSetting('theme', 'light');
-      const theme = (rawTheme === 'dark' || rawTheme === 'eink') ? rawTheme : 'light';
-      document.documentElement.setAttribute('data-theme', theme);
-      const themeBg = theme === 'dark' ? '#0D0D0C' : theme === 'eink' ? '#EFECE5' : '#FFFFFF';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', themeBg);
+      if (meta) meta.setAttribute('content', '#F6F6F4');
 
       document.getElementById('navLblLedger').textContent = t('nav_ledger');
       document.getElementById('navLblPulse').textContent = t('nav_pulse');
@@ -2737,7 +2717,6 @@
 
       const editAcc = ui.editingAccId ? getAccById(ui.editingAccId) : null;
       const editCat = ui.editingCatId ? getCatById(ui.editingCatId) : null;
-      const curTheme = getSetting('theme', 'light');
       const accOpts = activeAccounts(false).map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
       const catOpts = activeCategories(null, false).map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(typeLabel(c.type))})</option>`).join('');
       const syncMeta = store.lastSync
@@ -2765,14 +2744,6 @@
           <div class="acc-panel-body">
             <div class="form-grid">
               <div class="field">
-                <label>${vi ? 'Giao diện' : 'Theme'}</label>
-                <select id="setTheme">
-                  <option value="light" ${curTheme === 'light' ? 'selected' : ''}>${vi ? 'Trắng sáng' : 'Light'}</option>
-                  <option value="eink" ${curTheme === 'eink' ? 'selected' : ''}>${vi ? 'Giấy mờ' : 'Warm Paper'}</option>
-                  <option value="dark" ${curTheme === 'dark' ? 'selected' : ''}>${vi ? 'Tối' : 'Dark'}</option>
-                </select>
-              </div>
-              <div class="field">
                 <label>${vi ? 'Ngôn ngữ' : 'Language'}</label>
                 <select id="setLang">
                   <option value="vi" ${vi ? 'selected' : ''}>Tiếng Việt</option>
@@ -2780,8 +2751,8 @@
                 </select>
               </div>
               <div class="field"><label>${vi ? 'Ngày chu kỳ (1–28)' : 'Cycle start (1–28)'}</label><input type="number" id="setCycleDay" min="1" max="28" value="${getCycleStart()}" /></div>
-              <div class="field"><label>${vi ? 'Tiết kiệm/tháng (¥)' : 'Monthly savings (¥)'}</label><input type="number" id="setSavGoal" value="${esc(getSetting('savings_goal_monthly', '50000'))}" /></div>
             </div>
+            <div class="field"><label>${vi ? 'Tiết kiệm/tháng (¥)' : 'Monthly savings (¥)'}</label><input type="number" id="setSavGoal" value="${esc(getSetting('savings_goal_monthly', '50000'))}" /></div>
             <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
               <div class="field"><label>${vi ? 'Mốc cơ bản' : 'Base target'}</label><input type="number" id="setPhdBase" value="${esc(getSetting('phd_fund_base', '135000'))}" /></div>
               <div class="field"><label>${vi ? 'Mốc dự phòng' : 'Buffer target'}</label><input type="number" id="setPhdCeil" value="${esc(getSetting('phd_fund_ceiling', '264500'))}" /></div>
@@ -2914,7 +2885,6 @@
         setSetting('phd_fund_base', document.getElementById('setPhdBase').value || '135000');
         setSetting('phd_fund_ceiling', document.getElementById('setPhdCeil').value || '264500');
         setSetting('phd_fund_combined', document.getElementById('setPhdComb').value || '304500');
-        setSetting('theme', document.getElementById('setTheme').value);
         setSetting('lang', document.getElementById('setLang').value);
         const c = dateToCycle(toIsoDate(new Date()), day);
         ui.year = c.year; ui.month = c.month;
@@ -3000,7 +2970,7 @@
           type: document.getElementById('newCatType').value,
           name,
           subcategories_csv: document.getElementById('newCatSubs').value.trim(),
-          color: ex?.color || '#24231F',
+          color: ex?.color || '#111111',
           icon: ex?.icon || 'tag',
           sort_order: ex ? ex.sort_order : (store.data.Categories || []).length + 1,
           archived: false,

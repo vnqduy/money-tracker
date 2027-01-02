@@ -11,3 +11,12 @@ data/
 *.bak
 *.json
 !pwa/manifest.json
+!package.json
+!capacitor.config.json
+
+# Build artifacts & signing keys
+node_modules/
+android/
+dist/
+*.keystore
+*.jks
